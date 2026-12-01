@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rasca y Gana · Comercios adheridos · ACQ Quart de Poblet</title>
+<meta name="description" content="Listado de comercios adheridos a la campaña Rasca y Gana de la Asociación de Comerciantes de Quart de Poblet (ACQ).">
+<meta property="og:title" content="Rasca y Gana · Comercios adheridos ACQ">
+<meta property="og:description" content="Más de 100 comercios de Quart de Poblet. Compra, pide tu rasca y gana.">
+<meta property="og:image" content="img/acq.jpg">
+<meta name="theme-color" content="#5A1255">
+<link rel="icon" href="img/acq.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#F2A23A; --orange-d:#D9821B; --purple:#8E1F86; --purple-d:#4A0E45; --purple-x:#22061F;
+  --gold:#F5B921; --gold-l:#FFE58A; --gold-d:#B97A0C; --cream:#FFF6EA; --ink:#2A1830;
+  --lime:#C2D23A; --pink:#E97FB0; --teal:#35A6C2; --red:#B8283A; --green:#5C7D2E; --grey:#BDBDC4;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:90px 0 120px;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 25%,var(--purple) 0%,var(--purple-d) 55%,var(--purple-x) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,229,138,.07) 0 6deg,transparent 6deg 18deg);animation:spin 60s linear infinite;transform-origin:50% 38%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.rain span{position:absolute;top:-60px;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--gold-l),var(--gold) 45%,var(--gold-d));
+  box-shadow:inset 0 0 0 3px rgba(185,122,12,.45);animation:fall var(--d) linear var(--delay) infinite;opacity:.9}
+.rain span.bar{border-radius:3px;width:calc(var(--s) * .35);height:var(--s);background:var(--c);box-shadow:none}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg)}}
+.hero-in{position:relative;z-index:2;text-align:center;display:grid;justify-items:center;gap:22px}
+.logo-card{background:#fff;border-radius:26px;padding:10px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);transform:rotate(-3deg);animation:pop 1s cubic-bezier(.2,1.6,.4,1) both}
+.logo-card img{width:clamp(150px,30vw,230px)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.kicker{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(12px,2.6vw,15px);color:var(--gold-l);
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,229,138,.35);padding:7px 16px;border-radius:99px;animation:up .8s .2s both}
+h1{margin:0;line-height:.86;font-weight:900;text-transform:uppercase;font-size:clamp(58px,15vw,150px);letter-spacing:-.02em}
+h1 .l{display:block;animation:up .9s cubic-bezier(.2,1.4,.4,1) both}
+h1 .l:nth-child(2){animation-delay:.12s}
+.gold{background:linear-gradient(100deg,var(--gold-d) 0%,var(--gold) 22%,var(--gold-l) 40%,#fff8d6 48%,var(--gold) 60%,var(--gold-d) 100%);
+  background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;
+  filter:drop-shadow(0 5px 0 rgba(0,0,0,.25))}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sub{margin:0;font-size:clamp(17px,4vw,23px);font-weight:500;max-width:620px;animation:up .9s .3s both}
+.sub b{color:var(--gold-l)}
+
+/* scratch card */
+.scratch{position:relative;width:min(420px,88vw);aspect-ratio:1.7;border-radius:var(--radius);margin-top:8px;animation:up .9s .45s both;
+  box-shadow:0 22px 60px rgba(0,0,0,.45),0 0 0 6px var(--gold),0 0 0 12px rgba(255,229,138,.25)}
+.scratch .prize{position:absolute;inset:0;border-radius:var(--radius);display:grid;place-content:center;text-align:center;gap:4px;padding:14px;
+  background:linear-gradient(135deg,#fff 0%,var(--cream) 100%);color:var(--purple)}
+.scratch .prize .big{font-size:clamp(46px,13vw,72px);font-weight:900;line-height:1;color:var(--orange)}
+.scratch .prize .t{font-weight:800;font-size:clamp(15px,4vw,19px);text-transform:uppercase}
+.scratch .prize .s{font-size:13px;font-weight:600;color:var(--ink);opacity:.75}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius);cursor:grab;touch-action:none;transition:opacity .6s}
+.scratch canvas.gone{opacity:0;pointer-events:none}
+.hint{font-size:14px;font-weight:600;opacity:.85;display:flex;gap:8px;align-items:center;animation:up .9s .6s both}
+.hint .hand{display:inline-block;animation:wiggle 1.4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:translateX(-6px) rotate(-10deg)}50%{transform:translateX(6px) rotate(10deg)}}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:up .9s .7s both}
+.btn{appearance:none;border:0;font:inherit;font-weight:800;font-size:16px;padding:15px 26px;border-radius:99px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:linear-gradient(180deg,var(--gold-l),var(--gold));color:var(--purple-d);box-shadow:0 6px 0 var(--gold-d),0 14px 30px rgba(0,0,0,.3)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.4)}
+.scroll-down{position:absolute;bottom:68px;left:50%;translate:-50% 0;z-index:2;width:30px;height:48px;border:3px solid rgba(255,255,255,.6);border-radius:20px}
+.scroll-down::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:10px;margin-left:-3px;border-radius:3px;background:var(--gold);animation:dot 1.6s infinite}
+@keyframes dot{to{transform:translateY(16px);opacity:0}}
+
+/* barcode band (logo ACQ) */
+.barcode{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;gap:5px;padding:0 5px;z-index:3;background:var(--cream)}
+.barcode i{flex:var(--w) 1 0;background:var(--c);transform-origin:bottom;animation:eq 1.8s ease-in-out var(--dl) infinite alternate}
+@keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:84px 0}
+.eyebrow{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);
+  background:#fff;border:2px solid var(--purple);padding:5px 14px;border-radius:99px}
+h2{font-size:clamp(34px,7vw,60px);line-height:1;margin:14px 0 12px;font-weight:900;letter-spacing:-.02em}
+h2 em{font-style:normal;color:var(--orange)}
+.lead{font-size:18px;max-width:640px;margin:0;opacity:.85}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+.step{position:relative;background:#fff;border-radius:var(--radius);padding:30px 26px 28px;box-shadow:0 10px 0 var(--c),0 18px 40px rgba(42,24,48,.1);
+  border:3px solid var(--ink)}
+.step .n{position:absolute;top:-22px;left:22px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px;
+  background:var(--c);color:#fff;border:3px solid var(--ink)}
+.step .ico{width:64px;height:64px;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:22px;font-weight:800;line-height:1.15}
+.step p{margin:0;opacity:.8}
+
+/* prizes */
+.prizes{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.prizes .eyebrow{background:transparent;color:var(--gold-l);border-color:var(--gold-l)}
+.chips{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:36px 0 46px}
+.chip{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:12px 20px 12px 14px;border-radius:99px;background:rgba(255,255,255,.08);
+  border:2px solid rgba(255,255,255,.18);animation:float 3.5s ease-in-out var(--dl) infinite}
+.chip span{font-size:28px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.ticket{position:relative;margin:0 auto;max-width:620px;border-radius:18px;padding:30px 34px;color:var(--purple-d);overflow:hidden;
+  background:linear-gradient(120deg,var(--gold-d),var(--gold) 25%,var(--gold-l) 50%,var(--gold) 75%,var(--gold-d));
+  box-shadow:0 20px 60px rgba(245,185,33,.35);transform:rotate(-2deg);display:flex;align-items:center;gap:24px;
+  -webkit-mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 16px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);
+  transform:translateX(-100%);animation:sweep 3.2s ease-in-out infinite}
+@keyframes sweep{60%,100%{transform:translateX(100%)}}
+.ticket .x{font-size:clamp(56px,14vw,92px);font-weight:900;line-height:.9}
+.ticket .t1{font-weight:900;font-size:clamp(20px,5vw,30px);line-height:1.05;text-transform:uppercase}
+.ticket .t2{font-weight:600;opacity:.8}
+
+/* ---------- DIRECTORY ---------- */
+.dir-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.counter{display:flex;align-items:baseline;gap:10px;font-weight:800}
+.counter b{font-size:clamp(54px,11vw,86px);line-height:1;color:var(--purple);font-weight:900;font-variant-numeric:tabular-nums}
+.toolbar{position:sticky;top:0;z-index:20;margin-top:28px;padding:14px 0;background:rgba(255,246,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search{display:flex;gap:10px;align-items:center}
+.search label{position:relative;flex:1}
+.search input{width:100%;font:inherit;font-size:17px;font-weight:500;padding:15px 18px 15px 50px;border-radius:99px;border:3px solid var(--ink);background:#fff;outline:none;transition:box-shadow .2s}
+.search input:focus{box-shadow:0 0 0 5px rgba(242,162,58,.45)}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:22px;height:22px}
+.btn-dice{background:var(--orange);color:#fff;box-shadow:0 5px 0 var(--orange-d);border:3px solid var(--ink);padding:12px 20px;white-space:nowrap}
+.btn-dice .d{display:inline-block;font-size:20px}
+.btn-dice.roll .d{animation:roll .6s}
+@keyframes roll{to{transform:rotate(720deg)}}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font:inherit;font-weight:700;font-size:14px;padding:8px 15px;border-radius:99px;border:2px solid var(--ink);background:#fff;cursor:pointer;
+  display:flex;gap:7px;align-items:center;transition:background .2s,color .2s,transform .15s}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.filters button small{opacity:.6;font-weight:600}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filters button:active{transform:scale(.95)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+.card{position:relative;background:#fff;border-radius:18px;padding:18px 18px 16px 24px;border:2px solid rgba(42,24,48,.1);overflow:hidden;
+  display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s,border-color .25s;
+  opacity:0;transform:translateY(24px) scale(.97)}
+.card.in{opacity:1;transform:none;transition:opacity .5s var(--dl,0s),transform .5s cubic-bezier(.2,1.2,.4,1) var(--dl,0s),box-shadow .25s,border-color .25s}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px rgba(42,24,48,.14);border-color:var(--c)}
+.card .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c2,var(--ink));
+  background:color-mix(in srgb,var(--c) 18%,#fff);padding:3px 9px;border-radius:99px}
+.card h3{margin:2px 0 0;font-size:17px;line-height:1.2;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.card .addr{display:flex;gap:6px;align-items:flex-start;font-size:14px;opacity:.75;margin:0}
+.card .addr svg{flex:none;width:16px;height:16px;margin-top:2px}
+.card .go{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--purple);text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+.card .go:hover{text-decoration:underline}
+.card.lucky{animation:lucky 1.8s ease-in-out 2;border-color:var(--gold);z-index:2}
+@keyframes lucky{0%,100%{box-shadow:0 0 0 0 rgba(245,185,33,0)}30%{box-shadow:0 0 0 10px rgba(245,185,33,.6);transform:scale(1.04)}}
+mark{background:var(--gold-l);color:inherit;border-radius:4px;padding:0 2px}
+.empty{display:none;text-align:center;padding:50px 20px;font-weight:600}
+.empty.show{display:block}
+.empty .e{font-size:54px}
+
+/* where to redeem */
+.mercat{background:linear-gradient(135deg,var(--orange),#F7B85A);color:var(--ink)}
+.mercat-box{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:28px;padding:34px;box-shadow:0 12px 0 var(--ink)}
+.mercat-box .cal{width:120px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;text-align:center;background:#fff;transform:rotate(-5deg)}
+.mercat-box .cal .m{background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:6px;text-transform:uppercase;letter-spacing:.1em}
+.mercat-box .cal .d{font-weight:900;font-size:56px;line-height:1.1;padding:4px 0}
+.mercat-box .cal .w{font-weight:700;font-size:13px;padding-bottom:8px;text-transform:uppercase}
+.mercat-box h2{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
+.mercat-box p{margin:0;font-size:18px}
+
+/* footer */
+footer{background:#fff;padding:60px 0 40px;border-top:6px solid var(--purple)}
+.collab{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;text-align:center;opacity:.6;margin:0 0 24px}
+.logos{display:flex;flex-wrap:wrap;gap:30px 46px;align-items:center;justify-content:center}
+.logos img{height:70px;width:auto;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(.15);transition:transform .25s,filter .25s}
+.logos img:hover{transform:scale(1.06);filter:none}
+.logos .acq{height:96px}
+.fine{text-align:center;font-size:13px;opacity:.6;margin-top:36px}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100}
+.totop{position:fixed;right:16px;bottom:16px;z-index:30;width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:var(--gold);
+  font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--ink);opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s}
+.totop.show{opacity:1;translate:0 0;pointer-events:auto}
+
+@media (max-width:640px){
+  section{padding:64px 0}
+  .search{flex-wrap:wrap}
+  .search label{flex-basis:100%}
+  .btn-dice{width:100%;justify-content:center}
+  .mercat-box{grid-template-columns:1fr;justify-items:center;text-align:center;padding:28px 22px}
+  .ticket{flex-direction:column;text-align:center;gap:8px;padding:28px 26px}
+  .logos img{height:52px}.logos .acq{height:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rain{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= HERO ======= -->
+<header class="hero" id="top">
+  <div class="rain" id="rain" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="logo-card"><img src="img/acq.jpg" alt="ACQ · Asociación de Comerciantes de Quart de Poblet"></div>
+    <span class="kicker" id="kicker">Campaña de Navidad · Quart de Poblet</span>
+    <h1><span class="l gold">Rasca</span><span class="l gold">y gana</span></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="scratch" id="scratch">
+      <div class="prize">
+        <div class="big"><span id="prizeNum">+100</span></div>
+        <div class="t">comercios te esperan</div>
+        <div class="s">¡Desliza hacia abajo y descubre cuáles son!</div>
+      </div>
+      <canvas id="scratchCanvas" aria-label="Tarjeta para rascar: rasca con el dedo o el ratón"></canvas>
+    </div>
+    <div class="hint" id="hint"><span class="hand">👆</span> Rasca la tarjeta con el dedo</div>
+
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#comercios">Ver comercios adheridos ↓</a>
+      <a class="btn btn-ghost" href="#como">¿Cómo funciona?</a>
+    </div>
+  </div>
+  <a class="scroll-down" href="#como" aria-label="Bajar"></a>
+  <div class="barcode" id="barcode" aria-hidden="true"></div>
+</header>
+
+<!-- ======= CÓMO FUNCIONA ======= -->
+<section id="como">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Así de fácil</span>
+    <h2>¿Cómo <em>funciona?</em></h2>
+    <p class="lead" id="howLead"></p>
+  </div>
+  <div class="wrap steps" id="steps"></div>
+</section>
+
+<!-- ======= PREMIOS ======= -->
+<section class="prizes" id="premios">
+  <div class="wrap center reveal">
+    <span class="eyebrow">Lo que puedes ganar</span>
+    <h2>Premios <span class="gold">de locura</span></h2>
+  </div>
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="ticket reveal" id="ticket"></div>
+  </div>
+</section>
+
+<!-- ======= COMERCIOS ======= -->
+<section id="comercios">
+  <div class="wrap">
+    <div class="dir-head reveal">
+      <div>
+        <span class="eyebrow">Comercios adheridos</span>
+        <h2>¿Dónde <em>pedir tu rasca?</em></h2>
+        <p class="lead">Busca por nombre, calle o tipo de comercio. Pulsa «Cómo llegar» para abrirlo en el mapa.</p>
+      </div>
+      <div class="counter"><b id="count">0</b><span>puntos de venta</span></div>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <div class="search">
+        <label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="q" type="search" placeholder="Busca un comercio o una calle…" autocomplete="off" aria-label="Buscar comercio o calle">
+        </label>
+        <button class="btn btn-dice" id="dice" type="button"><span class="d">🎲</span> Comercio sorpresa</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="empty" id="empty"><div class="e">🔍</div>No encontramos ningún comercio con esa búsqueda.<br>Prueba con otra palabra.</div>
+  </div>
+</section>
+
+<!-- ======= CANJE ======= -->
+<section class="mercat" id="canje">
+  <div class="wrap">
+    <div class="mercat-box reveal" id="mercatBox"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="collab">Organiza y colabora</p>
+    <div class="logos">
+      <img class="acq" src="img/acq.jpg" alt="ACQ · Asociación de Comerciantes de Quart de Poblet">
+      <img src="img/ajuntament-comerc.jpg" alt="Ajuntament de Quart de Poblet · Comerç">
+      <img src="img/quart-ocupacio.png" alt="Quart de Poblet · Economia i Ocupació">
+      <img src="img/gva.jpg" alt="Generalitat Valenciana · Conselleria de Industria, Turismo, Innovación y Comercio">
+    </div>
+    <p class="fine">© <span id="year"></span> ACQ · Asociación de Comerciantes de Quart de Poblet. Compra en tu comercio de proximidad. 🧡</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+<canvas id="confetti"></canvas>
+
+<script src="comercios.js"></script>
+<script>
+/* =====================================================================
+   TEXTOS DE LA CAMPAÑA — edita aquí si cambia algo
+   ===================================================================== */
+const CAMPANA = {
+  compraMinima: "10 €",
+  inicio: "1 de diciembre",
+  canje: { dia: "miércoles", desde: "2 de diciembre", lugar: "Mercat Municipal de Quart de Poblet", diaNum: "2", mes: "Dic" },
+  premios: [["☕","Cafeteras"],["🔊","Altavoces"],["🍖","Jamones"],["🍷","Lotes de vino"],["🎁","¡y muchos más!"]],
+  billetes: { cantidad: 3, valor: "1.000 €" },
+};
+
+/* colores por categoría (barras del logo ACQ) */
+const COLORS = { alimentacion:"#E06A2B", hosteleria:"#B8283A", belleza:"#E97FB0", salud:"#35A6C2", moda:"#8E1F86", hogar:"#5C7D2E", ocio:"#E0A21B", servicios:"#7C7C88" };
+const ICONS  = { alimentacion:"🥖", hosteleria:"☕", belleza:"💇", salud:"🩺", moda:"👗", hogar:"🛋️", ocio:"🎁", servicios:"🛠️" };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const total = COMERCIOS.length;
+
+/* ---------- textos ---------- */
+$("#sub").innerHTML = `Desde el <b>${CAMPANA.inicio}</b>, por cada compra de más de <b>${CAMPANA.compraMinima}</b> en los comercios de la ACQ… <b>¡te llevas un rasca!</b>`;
+$("#howLead").textContent = `Más de 100 comercios de Quart de Poblet participan. Compra, rasca y canjea tu premio.`;
+const steps = [
+  { c:"var(--orange)", t:`Compra más de ${CAMPANA.compraMinima}`, p:`En cualquiera de los comercios adheridos que verás abajo, desde el ${CAMPANA.inicio}.`,
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#2A1830" stroke-width="4" stroke-linejoin="round"><path d="M12 22h40l-4 32H16z" fill="#F2A23A"/><path d="M23 22v-4a9 9 0 0 1 18 0v4"/></svg>` },
+  { c:"var(--purple)", t:"Pide tu rasca y… ¡rasca!", p:"El comercio te dará tu tarjeta. Rasca y descubre si tienes premio.",
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#2A1830" stroke-width="4" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="6" fill="#fff"/><rect x="14" y="24" width="36" height="16" rx="3" fill="#BDBDC4"/><path d="M18 36l8-8M28 38l12-12" stroke="#8E1F86"/></svg>` },
+  { c:"var(--green)", t:`Canjéalo los ${CAMPANA.canje.dia}`, p:`Desde el ${CAMPANA.canje.desde}, en el ${CAMPANA.canje.lugar}.`,
+    ico:`<svg viewBox="0 0 64 64" fill="none" stroke="#2A1830" stroke-width="4" stroke-linejoin="round"><path d="M8 26 32 10l24 16" /><rect x="12" y="26" width="40" height="28" fill="#C2D23A"/><path d="M26 54V40h12v14"/></svg>` },
+];
+$("#steps").innerHTML = steps.map((s,i)=>`<article class="step reveal" style="--c:${s.c};transition-delay:${i*.12}s"><span class="n">${i+1}</span><div class="ico">${s.ico}</div><h3>${s.t}</h3><p>${s.p}</p></article>`).join("");
+$("#chips").innerHTML = CAMPANA.premios.map(([e,t],i)=>`<div class="chip" style="--dl:${i*.4}s"><span>${e}</span>${t}</div>`).join("");
+$("#ticket").innerHTML = `<div class="x">${CAMPANA.billetes.cantidad}×</div><div><div class="t1">Billetes dorados de ${CAMPANA.billetes.valor}</div><div class="t2">¿Te tocará a ti? ¡Pide tu rasca!</div></div>`;
+$("#mercatBox").innerHTML = `<div class="cal"><div class="m">${CAMPANA.canje.mes}</div><div class="d">${CAMPANA.canje.diaNum}</div><div class="w">y cada ${CAMPANA.canje.dia}</div></div>
+  <div><h2>¿Te ha tocado? 🎉</h2><p>Canjea tu rasca premiado <b>todos los ${CAMPANA.canje.dia}</b>, desde el <b>${CAMPANA.canje.desde}</b>, en el <b>${CAMPANA.canje.lugar}</b>.</p></div>`;
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- lluvia de monedas + barras ---------- */
+(() => {
+  if (reduce) return;
+  const rain = $("#rain"), bars = ["#C2D23A","#E97FB0","#35A6C2","#F2A23A","#fff"];
+  const n = innerWidth < 640 ? 16 : 30;
+  for (let i=0;i<n;i++){
+    const s=document.createElement("span"); const isBar=i%3===0;
+    if(isBar){s.className="bar";s.style.setProperty("--c",bars[i%bars.length]);}
+    s.style.left=Math.random()*100+"%";
+    s.style.setProperty("--s",(isBar?22:14)+Math.random()*18+"px");
+    s.style.setProperty("--d",7+Math.random()*8+"s");
+    s.style.setProperty("--delay",-Math.random()*15+"s");
+    s.style.setProperty("--x",(Math.random()*160-80)+"px");
+    rain.appendChild(s);
+  }
+})();
+(() => {
+  const pal=["#C2D23A","#35A6C2","#8E1F86","#B8283A","#E97FB0","#5C7D2E","#BDBDC4","#F2A23A"];
+  const n = innerWidth < 640 ? 28 : 56; let h="";
+  for(let i=0;i<n;i++) h+=`<i style="--c:${pal[(i*5+Math.floor(i/3))%pal.length]};--w:${1+(i*7)%4};--dl:${-(i*.37)%1.8}s"></i>`;
+  $("#barcode").innerHTML=h;
+})();
+
+/* ---------- tarjeta rasca ---------- */
+(() => {
+  const cv=$("#scratchCanvas"), box=$("#scratch"); const ctx=cv.getContext("2d");
+  let W,H,dpr, done=false, drawing=false, last=null, moves=0;
+  function paint(){
+    const r=box.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,2); W=r.width; H=r.height;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const g=ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,"#B9BAC2"); g.addColorStop(.35,"#F2F2F6"); g.addColorStop(.55,"#C9CAD2"); g.addColorStop(1,"#9EA0AA");
+    ctx.globalCompositeOperation="source-over"; ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    // textura
+    for(let i=0;i<500;i++){ctx.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;ctx.fillRect(Math.random()*W,Math.random()*H,2,2);}
+    // monedas y texto
+    ctx.fillStyle="rgba(74,14,69,.85)"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font=`900 ${Math.round(W*.105)}px Poppins, sans-serif`; ctx.fillText("RASCA AQUÍ",W/2,H/2-8);
+    ctx.font=`700 ${Math.round(W*.04)}px Poppins, sans-serif`; ctx.fillStyle="rgba(42,24,48,.65)";
+    ctx.fillText("✦ ACQ · QUART DE POBLET ✦",W/2,H/2+W*.08);
+    const coin=(x,y,r)=>{const cg=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);cg.addColorStop(0,"#FFE58A");cg.addColorStop(.6,"#F5B921");cg.addColorStop(1,"#B97A0C");
+      ctx.fillStyle=cg;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.strokeStyle="rgba(185,122,12,.8)";ctx.lineWidth=r*.15;ctx.beginPath();ctx.arc(x,y,r*.7,0,7);ctx.stroke();
+      ctx.fillStyle="#B97A0C";ctx.font=`900 ${r}px Poppins, sans-serif`;ctx.fillText("€",x,y+r*.05);};
+    const r0=W*.055; coin(W*.11,H*.2,r0); coin(W*.89,H*.8,r0); coin(W*.89,H*.2,r0*.8); coin(W*.11,H*.8,r0*.8);
+  }
+  function pos(e){const r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  function scratch(p){
+    ctx.globalCompositeOperation="destination-out"; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=Math.max(34,W*.1);
+    ctx.beginPath(); ctx.moveTo((last||p).x,(last||p).y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p;
+    if(++moves%12===0) check();
+  }
+  function check(){
+    if(done) return;
+    const d=ctx.getImageData(0,0,cv.width,cv.height).data; let clear=0, n=0;
+    for(let i=3;i<d.length;i+=4*40){n++; if(d[i]===0) clear++;}
+    if(clear/n>.42) reveal();
+  }
+  function reveal(){
+    done=true; cv.classList.add("gone"); $("#hint").innerHTML="🎉 ¡Premio! Ahora descubre los comercios ↓";
+    countUp($("#prizeNum"),total,"+",900); confettiBurst(box);
+  }
+  cv.addEventListener("pointerdown",e=>{drawing=true;last=null;cv.setPointerCapture(e.pointerId);scratch(pos(e));});
+  cv.addEventListener("pointermove",e=>{if(drawing) scratch(pos(e));});
+  ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{drawing=false;last=null;check();}));
+  document.fonts.ready.then(paint); paint();
+  let rt; addEventListener("resize",()=>{if(done) return; clearTimeout(rt); rt=setTimeout(paint,150);});
+})();
+
+/* ---------- confeti ---------- */
+const confettiBurst = (() => {
+  const cv=$("#confetti"), ctx=cv.getContext("2d"); let parts=[], raf=null;
+  const cols=["#F5B921","#FFE58A","#8E1F86","#F2A23A","#E97FB0","#35A6C2","#C2D23A","#B8283A"];
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  size(); addEventListener("resize",size);
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(p=>p.y<innerHeight+40 && p.life-->0);
+    for(const p of parts){p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));ctx.restore();}
+    raf=parts.length?requestAnimationFrame(tick):null;
+  }
+  return (el,n=140)=>{
+    if(reduce) return;
+    const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2, v=4+Math.random()*9;
+      parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,w:6+Math.random()*7,h:9+Math.random()*9,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:220});}
+    if(!raf) tick();
+  };
+})();
+
+function countUp(el,to,prefix="",ms=1400){
+  if(reduce){el.textContent=prefix+to;return;}
+  const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-k,3); el.textContent=prefix+Math.round(to*e); if(k<1) requestAnimationFrame(f);})(t0);
+}
+
+/* ---------- directorio ---------- */
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+COMERCIOS.forEach((c,i)=>{ c.i=i; c.key=norm(c.n+" "+c.a+" "+CATEGORIAS.find(k=>k.id===c.c).label); });
+let activeCat="all";
+
+const counts = COMERCIOS.reduce((m,c)=>(m[c.c]=(m[c.c]||0)+1,m),{});
+$("#filters").innerHTML = `<button type="button" data-c="all" aria-pressed="true" style="--c:var(--orange)"><i></i>Todos <small>${total}</small></button>` +
+  CATEGORIAS.map(k=>`<button type="button" data-c="${k.id}" aria-pressed="false" style="--c:${COLORS[k.id]}"><i></i>${ICONS[k.id]} ${k.label} <small>${counts[k.id]||0}</small></button>`).join("");
+
+function hl(text,q){
+  if(!q) return esc(text);
+  const n=norm(text), idx=n.indexOf(q); if(idx<0) return esc(text);
+  return esc(text.slice(0,idx))+"<mark>"+esc(text.slice(idx,idx+q.length))+"</mark>"+esc(text.slice(idx+q.length));
+}
+const pin = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{rootMargin:"0px 0px -40px 0px"});
+
+function render(){
+  const q=norm($("#q").value.trim());
+  const list=COMERCIOS.filter(c=>(activeCat==="all"||c.c===activeCat)&&(!q||c.key.includes(q)));
+  $("#grid").innerHTML=list.map((c,j)=>{
+    const cat=CATEGORIAS.find(k=>k.id===c.c);
+    const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.n+", "+c.a+", Quart de Poblet");
+    return `<article class="card" data-i="${c.i}" style="--c:${COLORS[c.c]};--dl:${Math.min(j%12,11)*.04}s">
+      <span class="tag">${ICONS[c.c]} ${cat.label}</span>
+      <h3>${hl(c.n,q)}</h3>
+      <p class="addr">${pin}<span>${hl(c.a||"Quart de Poblet",q)}</span></p>
+      <a class="go" href="${maps}" target="_blank" rel="noopener">Cómo llegar ↗</a>
+    </article>`;}).join("");
+  $("#empty").classList.toggle("show",!list.length);
+  document.querySelectorAll(".card").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+  return list;
+}
+$("#q").addEventListener("input",render);
+$("#filters").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  activeCat=b.dataset.c;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+});
+$("#dice").addEventListener("click",()=>{
+  const d=$("#dice"); d.classList.remove("roll"); void d.offsetWidth; d.classList.add("roll");
+  $("#q").value=""; activeCat="all"; document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c==="all"));
+  render();
+  const pick=COMERCIOS[Math.floor(Math.random()*total)];
+  const el=document.querySelector(`.card[data-i="${pick.i}"]`);
+  el.classList.add("in");
+  el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+  setTimeout(()=>{el.classList.add("lucky");confettiBurst(el,70);setTimeout(()=>el.classList.remove("lucky"),3700);},600);
+});
+render();
+
+/* contador al entrar en pantalla */
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){countUp($("#count"),total);o.disconnect();}})).observe($("#count"));
+/* reveals */
+document.querySelectorAll(".reveal").forEach(el=>reduce?el.classList.add("in"):io.observe(el));
+/* volver arriba */
+addEventListener("scroll",()=>$("#totop").classList.toggle("show",scrollY>innerHeight),{passive:true});
+$("#totop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
